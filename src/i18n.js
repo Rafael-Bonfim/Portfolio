@@ -15,7 +15,7 @@ export const translations = {
     langLabel: "Language",
     hero: {
       intro:
-        "Multiplatform Software Development student at Fatec Prof. Jessen Vidal and IT technician. I build web apps, APIs and desktop tools.",
+        "Multiplatform Software Development student at Fatec Prof. Jessen Vidal and IT technician.",
       cv: "Download CV",
       cvFile: "/curriculo-en.pdf",
       projects: "View projects",
@@ -100,7 +100,7 @@ export const translations = {
     langLabel: "Idioma",
     hero: {
       intro:
-        "Estudante de Desenvolvimento de Software Multiplataforma na Fatec Prof. Jessen Vidal e técnico em informática. Desenvolvo aplicações web, APIs e ferramentas desktop.",
+        "Estudante de Desenvolvimento de Software Multiplataforma na Fatec Prof. Jessen Vidal e técnico em informática.",
       cv: "Baixar currículo",
       cvFile: "/curriculo-pt.pdf",
       projects: "Ver projetos",
