@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Github } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { useEffect, useState } from "react";
 import { projects } from "../projects";
 import { useLang } from "../i18n";
@@ -52,6 +52,16 @@ function ProjectSection({ project }) {
               {tag}
             </span>
           ))}
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center gap-2 border-2 border-contrast px-4 text-sm font-semibold hover:bg-contrast hover:text-surface"
+            >
+              <ExternalLink size={16} aria-hidden="true" /> {t.projectPage.live}
+            </a>
+          )}
           {project.github && (
             <a
               href={project.github}
@@ -75,7 +85,7 @@ function ProjectSection({ project }) {
                   alt={`${title} - ${t.projectPage.image} ${activeImg + 1}`}
                   width={1280}
                   height={720}
-                  className="block aspect-video w-full object-cover object-top"
+                  className="block aspect-video w-full object-contain"
                 />
                 <span aria-hidden="true" className="port top-8 -right-[6px] hidden lg:block" />
                 <span aria-hidden="true" className="port -bottom-[6px] left-8 -translate-x-1/2" />
