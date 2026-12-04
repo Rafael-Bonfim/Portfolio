@@ -287,8 +287,7 @@ function Hero() {
             />
             <Port at="top" />
             <Port at="right" />
-            <Port at="bottom" className="hidden xl:block" />
-            <Port at="left" className="xl:hidden" />
+            <Port at="left" />
             {/* mobile: spine down the left; desktop: trunk down to the bus */}
             <Wire onLoad delay={0.5} className="-left-[18px] top-1/2 -bottom-[34px] xl:hidden" />
             <Wire onLoad delay={0.45} axis="x" className="-left-[18px] top-1/2 w-4 xl:hidden" />
@@ -548,7 +547,7 @@ function Contact() {
       <div className="relative mt-10 lg:mt-14">
         <a
           href={`mailto:${EMAIL}`}
-          className={`display block py-2 text-[clamp(1.5rem,7.9vw,9.5rem)] leading-[0.9] normal-case [overflow-wrap:anywhere] ${invertOnHover}`}
+          className={`display block py-2 text-[clamp(1.25rem,7vw,7rem)] leading-[0.9] whitespace-nowrap normal-case ${invertOnHover}`}
         >
           {EMAIL}
         </a>

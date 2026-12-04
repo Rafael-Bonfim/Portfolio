@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
 import { useEffect, useState } from "react";
 import { projects } from "../projects";
 import { useLang } from "../i18n";
@@ -33,7 +33,10 @@ function ProjectSection({ project }) {
   const { lang, t } = useLang();
   const [activeImg, setActiveImg] = useState(0);
   const title = project.title[lang];
-  const hasThumbs = project.images?.length > 1;
+  const count = project.images?.length ?? 0;
+  const hasImages = count > 1;
+  const go = (step) => setActiveImg((i) => (i + step + count) % count);
+  const arrow = "flex size-9 items-center justify-center border-2 border-contrast hover:bg-contrast hover:text-surface";
   // mobile: connector drops from the block above; desktop: it comes in from the image node on the left
   const sideWire = (
     <>
@@ -79,60 +82,65 @@ function ProjectSection({ project }) {
         <div>
           {project.images?.length > 0 && (
             <>
-              <div className="relative border-2 border-contrast bg-ink p-2 sm:p-3">
-                <img
-                  src={project.images[activeImg]}
-                  alt={`${title} - ${t.projectPage.image} ${activeImg + 1}`}
-                  width={1280}
-                  height={720}
-                  className="block aspect-video w-full object-contain"
-                />
+              <section
+                aria-roledescription="carousel"
+                aria-label={title}
+                className="relative border-2 border-contrast bg-ink p-2 sm:p-3"
+              >
+                <div className="overflow-hidden">
+                  <div
+                    className="flex transition-transform duration-500 ease-out motion-reduce:transition-none"
+                    style={{ transform: `translateX(-${activeImg * 100}%)` }}
+                  >
+                    {project.images.map((img, i) => (
+                      <img
+                        key={img}
+                        src={img}
+                        alt={`${title} - ${t.projectPage.image} ${i + 1}`}
+                        aria-hidden={i !== activeImg}
+                        width={1280}
+                        height={720}
+                        loading={i === 0 ? undefined : "lazy"}
+                        className="block aspect-video w-full shrink-0 object-contain"
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {hasImages && (
+                  <div className="mt-2 flex items-center justify-between gap-4 sm:mt-3">
+                    <button type="button" onClick={() => go(-1)} aria-label={t.projectPage.prev} className={arrow}>
+                      <ChevronLeft size={18} aria-hidden="true" />
+                    </button>
+                    <div className="flex items-center gap-2">
+                      {project.images.map((img, i) => (
+                        <button
+                          key={img}
+                          type="button"
+                          onClick={() => setActiveImg(i)}
+                          aria-label={`${t.projectPage.showImage} ${i + 1}`}
+                          aria-current={activeImg === i}
+                          className={`size-3 border-2 border-contrast ${
+                            activeImg === i ? "bg-contrast" : "hover:bg-muted"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <button type="button" onClick={() => go(1)} aria-label={t.projectPage.next} className={arrow}>
+                      <ChevronRight size={18} aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
                 <span aria-hidden="true" className="port top-8 -right-[6px] hidden lg:block" />
                 <span aria-hidden="true" className="port -bottom-[6px] left-8 -translate-x-1/2" />
-              </div>
-
-              {hasThumbs && (
-                <div className="flex justify-center gap-6 pt-8">
-                  {project.images.map((img, i) => (
-                    <button
-                      key={img}
-                      type="button"
-                      onClick={() => setActiveImg(i)}
-                      aria-label={`${t.projectPage.showImage} ${i + 1}`}
-                      aria-pressed={activeImg === i}
-                      className={`group relative h-16 w-24 border-2 border-contrast p-1 ${
-                        activeImg === i ? "bg-contrast" : "bg-ink hover:bg-contrast"
-                      }`}
-                    >
-                      <Wire className="-top-[34px] left-1/2 h-8 -translate-x-1/2" />
-                      <img
-                        src={img}
-                        alt=""
-                        width={88}
-                        height={56}
-                        loading="lazy"
-                        className={`h-full w-full object-cover transition-opacity duration-200 ${
-                          activeImg === i ? "opacity-100" : "opacity-60 group-hover:opacity-100"
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
+              </section>
             </>
           )}
 
           <Block
             title={t.projectPage.about}
             className="mt-10 bg-ink"
-            wire={
-              <Wire
-                head
-                className={`left-8 bottom-[calc(100%+9px)] ${
-                  hasThumbs ? "h-[calc(8.5rem-9px)]" : "h-[calc(2.5rem-9px)]"
-                }`}
-              />
-            }
+            wire={<Wire head className="left-8 bottom-[calc(100%+9px)] h-[calc(2.5rem-9px)]" />}
           >
             <Paragraphs items={project.description[lang]} />
           </Block>
